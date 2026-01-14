@@ -1,0 +1,222 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile - Nguyễn Anh Huy</title>
+    <style>
+        :root {
+            --primary: #00d2ff;
+            --accent: #00ff88;
+            --bg-dark: #0f172a;
+            --card-bg: rgba(255, 255, 255, 0.03);
+            --border-white: rgba(255, 255, 255, 0.1);
+            --text: #f1f5f9;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Inter', "Segoe UI", sans-serif;
+            background: radial-gradient(circle at top right, #1e293b, var(--bg-dark));
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--text);
+            padding: 20px;
+        }
+
+        /* Thêm hiệu ứng phát sáng nền */
+        body::after {
+            content: "";
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: var(--primary);
+            filter: blur(180px);
+            opacity: 0.1;
+            bottom: -50px;
+            right: -50px;
+            z-index: -1;
+        }
+
+        .card {
+            background: var(--card-bg);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            width: 800px;
+            max-width: 100%;
+            border-radius: 24px;
+            border: 1px solid var(--border-white);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.4);
+            overflow: hidden;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .header {
+            background: linear-gradient(to bottom, rgba(0, 210, 255, 0.1), transparent);
+            padding: 50px 20px;
+            text-align: center;
+            border-bottom: 1px solid var(--border-white);
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: clamp(32px, 5vw, 48px);
+            letter-spacing: -1px;
+            background: linear-gradient(to right, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-transform: uppercase;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .section {
+            margin-bottom: 35px;
+        }
+
+        .section h2 {
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .section h2::after {
+            content: "";
+            height: 1px;
+            flex-grow: 1;
+            background: linear-gradient(to right, var(--primary), transparent);
+            opacity: 0.3;
+        }
+
+        .info-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0 10px;
+        }
+
+        .info-table td {
+            padding: 12px 15px;
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .info-table td:first-child {
+            width: 30%;
+            color: #94a3b8;
+            font-weight: 600;
+            border-radius: 8px 0 0 8px;
+            border-left: 2px solid var(--primary);
+        }
+
+        .info-table td:last-child {
+            border-radius: 0 8px 8px 0;
+            color: var(--text);
+        }
+
+        .stem-box {
+            background: rgba(0, 210, 255, 0.05);
+            border: 1px dashed var(--primary);
+            border-radius: 16px;
+            padding: 25px;
+            line-height: 1.7;
+            position: relative;
+        }
+
+        .stem-box b {
+            color: var(--accent);
+            font-size: 1.1rem;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 25px;
+            background: rgba(0, 0, 0, 0.2);
+            font-size: 13px;
+            color: #64748b;
+            border-top: 1px solid var(--border-white);
+        }
+
+        .email {
+            color: var(--primary);
+            text-decoration: none;
+            border-bottom: 1px solid transparent;
+            transition: all 0.3s;
+        }
+
+        .email:hover {
+            color: var(--accent);
+            border-bottom-color: var(--accent);
+        }
+
+        /* Hiệu ứng Hover cho hàng của bảng */
+        .info-table tr:hover td {
+            background: rgba(255, 255, 255, 0.05);
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <div class="header">
+        <h1>Nguyễn Anh Huy</h1>
+    </div>
+
+    <div class="content">
+        <div class="section">
+            <h2>Thông tin cá nhân</h2>
+            <table class="info-table">
+                <tr>
+                    <td>Họ và tên</td>
+                    <td>Nguyễn Anh Huy</td>
+                </tr>
+                <tr>
+                    <td>Ngày sinh</td>
+                    <td>07/06/2011</td>
+                </tr>
+                <tr>
+                    <td>Lớp</td>
+                    <td>9A6</td>
+                </tr>
+                <tr>
+                    <td>Trường</td>
+                    <td>TH & THCS Bần Yên Nhân</td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="section">
+            <h2>Dự án STEM</h2>
+            <div class="stem-box">
+                <b>Phần mềm tóm tắt kiến thức lớp 9</b>
+                Sản phẩm ứng dụng công nghệ để hệ thống hóa dữ liệu học tập. Giúp tối ưu hóa thời gian ôn tập và tăng khả năng ghi nhớ thông qua giao diện trực quan.
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>Kết nối</h2>
+            <p>Email: <a href="mailto:thcsb.anhhuylop6h@gmail.com" class="email">thcsb.anhhuylop6h@gmail.com</a></p>
+        </div>
+    </div>
+
+    <div class="footer">
+        © 2026 | Sản phẩm STEM | Designed by AHuy 9A6
+    </div>
+</div>
+
+</body>
+</html>

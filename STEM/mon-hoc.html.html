@@ -1,0 +1,146 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chọn môn học - Lớp 9</title>
+    <style>
+        :root {
+            --primary-glow: #00d2ff;
+            --secondary-glow: #3a7bd5;
+            --bg-dark: #0f172a;
+            --card-bg: rgba(255, 255, 255, 0.05);
+            --text-main: #f8fafc;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Inter', "Segoe UI", Roboto, sans-serif;
+            background: radial-gradient(circle at center, #1e293b 0%, var(--bg-dark) 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--text-main);
+            overflow-x: hidden;
+        }
+        body::before {
+            content: "";
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: var(--primary-glow);
+            filter: blur(150px);
+            opacity: 0.15;
+            top: 10%;
+            left: 10%;
+            z-index: -1;
+        }
+
+        .container {
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            width: 950px;
+            max-width: 90%;
+            border-radius: 24px;
+            padding: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 2.5rem;
+            font-weight: 800;
+            letter-spacing: -1px;
+            background: linear-gradient(to right, #00d2ff, #9face6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .subjects {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .subject {
+            position: relative;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--text-main);
+            padding: 30px 20px;
+            text-align: center;
+            border-radius: 16px;
+            font-size: 1.1rem;
+            font-weight: 500;
+            cursor: pointer;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .subject:hover {
+            transform: translateY(-8px);
+            background: rgba(255, 255, 255, 0.08);
+            border-color: var(--primary-glow);
+            box-shadow: 0 10px 25px -5px rgba(0, 210, 255, 0.3);
+        }
+        .subject::before {
+            content: "";
+            display: block;
+            width: 40px;
+            height: 4px;
+            background: var(--primary-glow);
+            margin: 0 auto 15px;
+            border-radius: 2px;
+            transition: width 0.3s;
+        }
+
+        .subject:hover::before {
+            width: 60px;
+        }
+
+        .note {
+            margin-top: 35px;
+            text-align: center;
+            font-size: 0.9rem;
+            color: #94a3b8;
+            letter-spacing: 0.5px;
+        }
+        .subject:active {
+            transform: scale(0.95);
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Chọn môn học</h1>
+
+    <div class="subjects">
+        <div class="subject" onclick="chonMon('toan')">Toán Học</div>
+        <div class="subject" onclick="chonMon('van')">Ngữ Văn</div>
+        <div class="subject" onclick="chonMon('anh')">Tiếng Anh</div>
+        <div class="subject" onclick="chonMon('ly')">Vật Lí</div>
+        <div class="subject" onclick="chonMon('hoa')">Hóa Học</div>
+        <div class="subject" onclick="chonMon('sinh')">Sinh Học</div>
+        <div class="subject" onclick="chonMon('su')">Lịch Sử</div>
+        <div class="subject" onclick="chonMon('dia')">Địa Lí</div>
+    </div>
+
+    <div class="note">
+        Hỗ trợ ae ôn thi vào lớp 10 • 2026 - 2027
+    </div>
+</div>
+
+<script>
+    function chonMon(mon) {
+        setTimeout(() => {
+            window.location.href = "noi-dung.html?mon=" + mon;
+        }, 150);
+    }
+</script>
+
+</body>
+</html>
